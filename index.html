@@ -1,0 +1,1035 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Edo Tattoo — Tatuador profesional en el Maule, Chile. Blackwork, fine line, tribales, anime y más. Agenda tu tatuaje hoy.">
+  <meta name="keywords" content="tatuador maule, tattoo chile, edo tattoo, tatuajes maule, blackwork, fine line">
+  <meta name="robots" content="index, follow">
+  <meta property="og:title" content="Edo Tattoo | Tatuador Profesional en el Maule">
+  <meta property="og:description" content="Arte en tu piel. Tatuajes personalizados, blackwork, fine line y más en el Maule, Chile.">
+  <meta property="og:type" content="website">
+  <title>Edo Tattoo | Arte en tu Piel — Maule, Chile</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --red: #8b0000;
+      --red-bright: #c0392b;
+      --red-glow: rgba(139,0,0,0.4);
+      --black: #0a0a0a;
+      --black-800: #111111;
+      --black-700: #1a1a1a;
+      --black-600: #222222;
+      --white: #ffffff;
+      --gray: #888888;
+      --gray-light: #cccccc;
+      --font: 'Outfit', sans-serif;
+      --body: 'Plus Jakarta Sans', sans-serif;
+      --transition: 0.3s ease;
+      --radius: 12px;
+    }
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--body);
+      background: var(--black);
+      color: var(--white);
+      overflow-x: hidden;
+    }
+
+    /* HEADER */
+    header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      padding: 1rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: var(--transition);
+    }
+    header.scrolled {
+      background: rgba(10,10,10,0.92);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(139,0,0,0.3);
+    }
+    .logo-header {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+    }
+    .logo-header img {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--red);
+    }
+    .logo-header span {
+      font-family: var(--font);
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--white);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+    nav { display: flex; gap: 2rem; align-items: center; }
+    nav a {
+      color: var(--gray-light);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      transition: color var(--transition);
+    }
+    nav a:hover { color: var(--red-bright); }
+    .nav-cta {
+      background: var(--red);
+      color: var(--white) !important;
+      padding: 0.5rem 1.25rem;
+      border-radius: 6px;
+      font-weight: 700 !important;
+    }
+    .nav-cta:hover { background: var(--red-bright) !important; color: var(--white) !important; }
+
+    /* HAMBURGER */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 4px;
+    }
+    .hamburger span {
+      display: block;
+      width: 26px;
+      height: 2px;
+      background: var(--white);
+      transition: var(--transition);
+    }
+    .hamburger.active span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+    .hamburger.active span:nth-child(2) { opacity: 0; }
+    .hamburger.active span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+
+    .mobile-nav {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(10,10,10,0.97);
+      z-index: 999;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2.5rem;
+    }
+    .mobile-nav.open { display: flex; }
+    .mobile-nav a {
+      color: var(--white);
+      text-decoration: none;
+      font-family: var(--font);
+      font-size: 2rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      transition: color var(--transition);
+    }
+    .mobile-nav a:hover { color: var(--red-bright); }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      background: var(--black);
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 20% 50%, rgba(139,0,0,0.15) 0%, transparent 60%),
+        radial-gradient(ellipse at 80% 20%, rgba(139,0,0,0.08) 0%, transparent 50%);
+    }
+    .hero-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(139,0,0,0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(139,0,0,0.05) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 2rem;
+      max-width: 900px;
+    }
+    .hero-logo {
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid var(--red);
+      box-shadow: 0 0 40px var(--red-glow), 0 0 80px rgba(139,0,0,0.2);
+      margin-bottom: 2rem;
+      animation: float 4s ease-in-out infinite;
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+    .hero-tag {
+      display: inline-block;
+      background: rgba(139,0,0,0.2);
+      border: 1px solid rgba(139,0,0,0.5);
+      color: var(--red-bright);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      padding: 0.4rem 1rem;
+      border-radius: 4px;
+      margin-bottom: 1.5rem;
+    }
+    .hero h1 {
+      font-family: var(--font);
+      font-size: clamp(3rem, 10vw, 7rem);
+      font-weight: 900;
+      line-height: 0.9;
+      text-transform: uppercase;
+      letter-spacing: -0.02em;
+      margin-bottom: 1.5rem;
+    }
+    .hero h1 span { color: var(--red-bright); }
+    .hero p {
+      font-size: clamp(1rem, 2.5vw, 1.25rem);
+      color: var(--gray);
+      max-width: 500px;
+      margin: 0 auto 2.5rem;
+      line-height: 1.6;
+    }
+    .hero-btns {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .btn-primary {
+      background: var(--red);
+      color: var(--white);
+      padding: 0.9rem 2rem;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      transition: all var(--transition);
+      box-shadow: 0 4px 20px var(--red-glow);
+    }
+    .btn-primary:hover {
+      background: var(--red-bright);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px var(--red-glow);
+    }
+    .btn-outline {
+      background: transparent;
+      color: var(--white);
+      padding: 0.9rem 2rem;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      border: 1px solid rgba(255,255,255,0.2);
+      transition: all var(--transition);
+    }
+    .btn-outline:hover {
+      border-color: var(--red-bright);
+      color: var(--red-bright);
+    }
+    .scroll-indicator {
+      position: absolute;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--gray);
+      font-size: 0.75rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+    }
+    .scroll-line {
+      width: 1px;
+      height: 50px;
+      background: linear-gradient(to bottom, var(--red), transparent);
+      animation: scrollLine 2s ease-in-out infinite;
+    }
+    @keyframes scrollLine {
+      0% { transform: scaleY(0); transform-origin: top; }
+      50% { transform: scaleY(1); transform-origin: top; }
+      51% { transform: scaleY(1); transform-origin: bottom; }
+      100% { transform: scaleY(0); transform-origin: bottom; }
+    }
+
+    /* SECTIONS */
+    section { padding: 6rem 2rem; }
+    .container { max-width: 1200px; margin: 0 auto; }
+    .section-label {
+      display: inline-block;
+      color: var(--red-bright);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+    .section-title {
+      font-family: var(--font);
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      font-weight: 900;
+      line-height: 1;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+    }
+    .section-title span { color: var(--red-bright); }
+
+    /* SOBRE MÍ */
+    .sobre {
+      background: var(--black-800);
+      border-top: 1px solid rgba(139,0,0,0.2);
+      border-bottom: 1px solid rgba(139,0,0,0.2);
+    }
+    .sobre-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+    .sobre-img {
+      position: relative;
+    }
+    .sobre-img img {
+      width: 100%;
+      border-radius: var(--radius);
+      object-fit: cover;
+      aspect-ratio: 4/5;
+      filter: grayscale(30%);
+    }
+    .sobre-img::before {
+      content: '';
+      position: absolute;
+      inset: -4px;
+      border-radius: calc(var(--radius) + 4px);
+      background: linear-gradient(135deg, var(--red), transparent, transparent);
+      z-index: -1;
+    }
+    .sobre-text p {
+      color: var(--gray-light);
+      line-height: 1.8;
+      font-size: 1.05rem;
+      margin-bottom: 1.5rem;
+    }
+    .sobre-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+    .stat {
+      background: var(--black-700);
+      border: 1px solid rgba(139,0,0,0.2);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      text-align: center;
+    }
+    .stat-num {
+      font-family: var(--font);
+      font-size: 2rem;
+      font-weight: 900;
+      color: var(--red-bright);
+      display: block;
+    }
+    .stat-label {
+      font-size: 0.8rem;
+      color: var(--gray);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    /* ESTILOS */
+    .estilos { background: var(--black); }
+    .estilos-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      margin-top: 3rem;
+    }
+    .estilo-card {
+      background: var(--black-700);
+      border: 1px solid rgba(139,0,0,0.15);
+      border-radius: var(--radius);
+      padding: 2rem 1.5rem;
+      text-align: center;
+      transition: all var(--transition);
+      cursor: default;
+    }
+    .estilo-card:hover {
+      border-color: var(--red);
+      background: var(--black-600);
+      transform: translateY(-4px);
+      box-shadow: 0 12px 30px rgba(139,0,0,0.2);
+    }
+    .estilo-icon {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+      display: block;
+    }
+    .estilo-card h3 {
+      font-family: var(--font);
+      font-size: 1.1rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.5rem;
+    }
+    .estilo-card p {
+      font-size: 0.85rem;
+      color: var(--gray);
+      line-height: 1.5;
+    }
+
+    /* GALERÍA */
+    .galeria { background: var(--black-800); }
+    .galeria-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1rem;
+      margin-top: 3rem;
+    }
+    .galeria-item {
+      position: relative;
+      overflow: hidden;
+      border-radius: var(--radius);
+      aspect-ratio: 3/4;
+      cursor: pointer;
+    }
+    .galeria-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+      filter: grayscale(20%);
+    }
+    .galeria-item:hover img {
+      transform: scale(1.05);
+      filter: grayscale(0%);
+    }
+    .galeria-item::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(139,0,0,0.4) 0%, transparent 50%);
+      opacity: 0;
+      transition: opacity var(--transition);
+    }
+    .galeria-item:hover::after { opacity: 1; }
+
+    /* PROMOS */
+    .promos { background: var(--black); }
+    .promos-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+      margin-top: 3rem;
+    }
+    .promo-card {
+      background: var(--black-700);
+      border: 1px solid rgba(139,0,0,0.2);
+      border-radius: var(--radius);
+      padding: 2rem;
+      position: relative;
+      overflow: hidden;
+      transition: all var(--transition);
+    }
+    .promo-card:hover {
+      border-color: var(--red);
+      transform: translateY(-4px);
+      box-shadow: 0 16px 40px rgba(139,0,0,0.25);
+    }
+    .promo-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: var(--red);
+    }
+    .promo-card h3 {
+      font-family: var(--font);
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--gray-light);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 0.75rem;
+    }
+    .promo-price {
+      font-family: var(--font);
+      font-size: 2.5rem;
+      font-weight: 900;
+      color: var(--white);
+      line-height: 1;
+    }
+    .promo-price span {
+      font-size: 1rem;
+      color: var(--red-bright);
+      font-weight: 600;
+    }
+    .promo-note {
+      font-size: 0.8rem;
+      color: var(--gray);
+      margin-top: 0.75rem;
+    }
+    .promos-disclaimer {
+      text-align: center;
+      margin-top: 2rem;
+      color: var(--gray);
+      font-size: 0.85rem;
+    }
+
+    /* CONTACTO */
+    .contacto {
+      background: var(--black-800);
+      border-top: 1px solid rgba(139,0,0,0.2);
+    }
+    .contacto-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: start;
+    }
+    .contacto-info p {
+      color: var(--gray-light);
+      line-height: 1.8;
+      margin-bottom: 2rem;
+    }
+    .contacto-links {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .contacto-link {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      background: var(--black-700);
+      border: 1px solid rgba(139,0,0,0.2);
+      border-radius: var(--radius);
+      padding: 1rem 1.5rem;
+      text-decoration: none;
+      color: var(--white);
+      transition: all var(--transition);
+    }
+    .contacto-link:hover {
+      border-color: var(--red);
+      background: var(--black-600);
+    }
+    .contacto-link-icon { font-size: 1.5rem; }
+    .contacto-link-text strong {
+      display: block;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+    .contacto-link-text span {
+      font-size: 0.85rem;
+      color: var(--gray);
+    }
+    .contacto-form {
+      background: var(--black-700);
+      border: 1px solid rgba(139,0,0,0.2);
+      border-radius: var(--radius);
+      padding: 2rem;
+    }
+    .contacto-form h3 {
+      font-family: var(--font);
+      font-size: 1.3rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+    }
+    .form-group { margin-bottom: 1.25rem; }
+    .form-group label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gray);
+      margin-bottom: 0.5rem;
+    }
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      width: 100%;
+      background: var(--black-800);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 8px;
+      padding: 0.85rem 1rem;
+      color: var(--white);
+      font-family: var(--body);
+      font-size: 0.95rem;
+      transition: border-color var(--transition);
+      outline: none;
+    }
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus {
+      border-color: var(--red);
+    }
+    .form-group textarea { resize: vertical; min-height: 120px; }
+    .form-group select option { background: var(--black-800); }
+    .btn-form {
+      width: 100%;
+      background: var(--red);
+      color: var(--white);
+      border: none;
+      padding: 1rem;
+      border-radius: 8px;
+      font-family: var(--font);
+      font-size: 1rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+    .btn-form:hover {
+      background: var(--red-bright);
+      transform: translateY(-2px);
+    }
+
+    /* FOOTER */
+    footer {
+      background: var(--black);
+      border-top: 1px solid rgba(139,0,0,0.3);
+      padding: 3rem 2rem;
+      text-align: center;
+    }
+    .footer-logo {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+      text-decoration: none;
+    }
+    .footer-logo img {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1px solid var(--red);
+    }
+    .footer-logo span {
+      font-family: var(--font);
+      font-size: 1.2rem;
+      font-weight: 900;
+      color: var(--white);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+    .footer-links {
+      display: flex;
+      gap: 2rem;
+      justify-content: center;
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+    }
+    .footer-links a {
+      color: var(--gray);
+      text-decoration: none;
+      font-size: 0.85rem;
+      transition: color var(--transition);
+    }
+    .footer-links a:hover { color: var(--red-bright); }
+    .footer-credit {
+      font-size: 0.8rem;
+      color: var(--gray);
+    }
+    .footer-credit a {
+      color: var(--red-bright);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    /* WHATSAPP FLOTANTE */
+    .whatsapp-float {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      z-index: 999;
+      width: 60px;
+      height: 60px;
+      background: #25d366;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 24px rgba(37,211,102,0.4);
+      text-decoration: none;
+      transition: all var(--transition);
+      animation: pulse 3s infinite;
+    }
+    .whatsapp-float:hover {
+      transform: scale(1.1);
+      box-shadow: 0 10px 30px rgba(37,211,102,0.5);
+    }
+    .whatsapp-float svg { width: 32px; height: 32px; fill: white; }
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 6px 24px rgba(37,211,102,0.4); }
+      50% { box-shadow: 0 6px 40px rgba(37,211,102,0.7); }
+    }
+
+    /* FADE IN */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      nav { display: none; }
+      .hamburger { display: flex; }
+      .sobre-grid,
+      .contacto-grid { grid-template-columns: 1fr; gap: 2rem; }
+      .sobre-stats { grid-template-columns: repeat(3, 1fr); }
+      .galeria-grid { grid-template-columns: repeat(2, 1fr); }
+      .promos-grid { grid-template-columns: 1fr 1fr; }
+      section { padding: 4rem 1.5rem; }
+    }
+    @media (max-width: 480px) {
+      .galeria-grid { grid-template-columns: 1fr; }
+      .promos-grid { grid-template-columns: 1fr; }
+      .sobre-stats { grid-template-columns: repeat(3, 1fr); }
+      .hero-btns { flex-direction: column; align-items: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header id="header">
+    <a href="#inicio" class="logo-header">
+      <img src="logo.jpeg" alt="Edo Tattoo">
+      <span>Edo Tattoo</span>
+    </a>
+    <nav>
+      <a href="#sobre">Sobre mí</a>
+      <a href="#estilos">Estilos</a>
+      <a href="#galeria">Galería</a>
+      <a href="#promos">Promos</a>
+      <a href="#contacto" class="nav-cta">Agendar</a>
+    </nav>
+    <div class="hamburger" id="hamburger">
+      <span></span><span></span><span></span>
+    </div>
+  </header>
+
+  <!-- MOBILE NAV -->
+  <div class="mobile-nav" id="mobileNav">
+    <a href="#sobre" class="mobile-link">Sobre mí</a>
+    <a href="#estilos" class="mobile-link">Estilos</a>
+    <a href="#galeria" class="mobile-link">Galería</a>
+    <a href="#promos" class="mobile-link">Promos</a>
+    <a href="#contacto" class="mobile-link">Agendar</a>
+  </div>
+
+  <!-- HERO -->
+  <section class="hero" id="inicio">
+    <div class="hero-bg"></div>
+    <div class="hero-grid"></div>
+    <div class="hero-content">
+      <img src="logo.jpeg" alt="Edo Tattoo Logo" class="hero-logo">
+      <div class="hero-tag">Tatuador Profesional — Maule, Chile</div>
+      <h1>Arte en<br><span>tu Piel</span></h1>
+      <p>Blackwork, fine line, tribales, anime y más. Cada tatuaje es único, diseñado para ti.</p>
+      <div class="hero-btns">
+        <a href="https://wa.me/56932919601?text=Hola%20Edo%2C%20quiero%20agendar%20un%20tatuaje" class="btn-primary" target="_blank">Agendar por WhatsApp</a>
+        <a href="#galeria" class="btn-outline">Ver Galería</a>
+      </div>
+    </div>
+    <div class="scroll-indicator">
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- SOBRE MÍ -->
+  <section class="sobre" id="sobre">
+    <div class="container">
+      <div class="sobre-grid">
+        <div class="sobre-img fade-up">
+          <img src="foto5.jpeg" alt="Edo trabajando">
+        </div>
+        <div class="sobre-text fade-up">
+          <span class="section-label">Sobre mí</span>
+          <h2 class="section-title">Cada línea<br>cuenta una <span>historia</span></h2>
+          <p>Soy Edo, tatuador del Maule con pasión por el arte corporal. Me especializo en convertir tus ideas en tatuajes únicos, cuidando cada detalle para que el resultado supere tus expectativas.</p>
+          <p>Trabajo con las mejores tintas y equipos del mercado, garantizando higiene absoluta en cada sesión. Desde diseños minimalistas hasta composiciones complejas — me adapto a tu visión.</p>
+          <div class="sobre-stats">
+            <div class="stat">
+              <span class="stat-num">3+</span>
+              <span class="stat-label">Años</span>
+            </div>
+            <div class="stat">
+              <span class="stat-num">500+</span>
+              <span class="stat-label">Tatuajes</span>
+            </div>
+            <div class="stat">
+              <span class="stat-num">100%</span>
+              <span class="stat-label">Higiene</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ESTILOS -->
+  <section class="estilos" id="estilos">
+    <div class="container">
+      <div class="fade-up">
+        <span class="section-label">Especialidades</span>
+        <h2 class="section-title">Mis <span>Estilos</span></h2>
+      </div>
+      <div class="estilos-grid">
+        <div class="estilo-card fade-up">
+          <span class="estilo-icon">🖤</span>
+          <h3>Blackwork</h3>
+          <p>Diseños en negro sólido con impacto visual máximo y durabilidad garantizada.</p>
+        </div>
+        <div class="estilo-card fade-up">
+          <span class="estilo-icon">✒️</span>
+          <h3>Fine Line</h3>
+          <p>Líneas delicadas y precisas para diseños elegantes y minimalistas.</p>
+        </div>
+        <div class="estilo-card fade-up">
+          <span class="estilo-icon">🌀</span>
+          <h3>Tribal</h3>
+          <p>Patrones ancestrales con identidad propia, adaptados a tu cuerpo.</p>
+        </div>
+        <div class="estilo-card fade-up">
+          <span class="estilo-icon">⛩️</span>
+          <h3>Anime / Pop</h3>
+          <p>Personajes y referencias de cultura pop ejecutados con precisión.</p>
+        </div>
+        <div class="estilo-card fade-up">
+          <span class="estilo-icon">💀</span>
+          <h3>Dark / Gothic</h3>
+          <p>Calaveras, arañas y simbología oscura con estilo propio y carácter.</p>
+        </div>
+        <div class="estilo-card fade-up">
+          <span class="estilo-icon">🎴</span>
+          <h3>Lettering</h3>
+          <p>Tipografías personalizadas para frases y palabras con fuerza visual.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALERÍA -->
+  <section class="galeria" id="galeria">
+    <div class="container">
+      <div class="fade-up">
+        <span class="section-label">Trabajos realizados</span>
+        <h2 class="section-title">Mi <span>Galería</span></h2>
+      </div>
+      <div class="galeria-grid">
+        <div class="galeria-item fade-up"><img src="foto1.jpeg" alt="Tatuaje ojos cuello"></div>
+        <div class="galeria-item fade-up"><img src="foto2.jpeg" alt="Tatuaje tribal espalda"></div>
+        <div class="galeria-item fade-up"><img src="foto3.jpeg" alt="Tatuaje celta brazo"></div>
+        <div class="galeria-item fade-up"><img src="foto4.jpeg" alt="Tatuaje fine line hombro"></div>
+        <div class="galeria-item fade-up"><img src="foto5.jpeg" alt="Tatuaje anime Chopper"></div>
+        <div class="galeria-item fade-up"><img src="foto6.jpeg" alt="Tatuaje blackwork"></div>
+        <div class="galeria-item fade-up"><img src="foto7.jpeg" alt="Tatuaje lettering OTF"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROMOS -->
+  <section class="promos" id="promos">
+    <div class="container">
+      <div class="fade-up">
+        <span class="section-label">Ofertas especiales</span>
+        <h2 class="section-title">Promo <span>Tattoo</span></h2>
+      </div>
+      <div class="promos-grid">
+        <div class="promo-card fade-up">
+          <h3>2 tatuajes de 5 cm</h3>
+          <div class="promo-price">$20.000 <span>CLP</span></div>
+          <p class="promo-note">Ahorro de hasta un 40% en diseños pequeños</p>
+        </div>
+        <div class="promo-card fade-up">
+          <h3>2 tatuajes de 7 cm</h3>
+          <div class="promo-price">$25.000 <span>CLP</span></div>
+          <p class="promo-note">Ideal para parejas o amigos</p>
+        </div>
+        <div class="promo-card fade-up">
+          <h3>3 tatuajes de 7 cm</h3>
+          <div class="promo-price">$35.000 <span>CLP</span></div>
+          <p class="promo-note">El pack más popular del estudio</p>
+        </div>
+        <div class="promo-card fade-up">
+          <h3>2 tatuajes de 10 cm</h3>
+          <div class="promo-price">$40.000 <span>CLP</span></div>
+          <p class="promo-note">Para diseños medianos con más detalle</p>
+        </div>
+      </div>
+      <p class="promos-disclaimer fade-up">* Promociones válidas para una sola persona. Consulta disponibilidad.</p>
+    </div>
+  </section>
+
+  <!-- CONTACTO -->
+  <section class="contacto" id="contacto">
+    <div class="container">
+      <div class="fade-up">
+        <span class="section-label">¿Listo para tatuarte?</span>
+        <h2 class="section-title">Agenda tu <span>Sesión</span></h2>
+      </div>
+      <div class="contacto-grid">
+        <div class="fade-up">
+          <div class="contacto-info">
+            <p>Escríbeme directamente por WhatsApp o Instagram para coordinar tu cita. Atiendo en el Maule y zonas cercanas.</p>
+          </div>
+          <div class="contacto-links">
+            <a href="https://wa.me/56932919601?text=Hola%20Edo%2C%20quiero%20agendar%20un%20tatuaje" class="contacto-link" target="_blank">
+              <span class="contacto-link-icon">💬</span>
+              <div class="contacto-link-text">
+                <strong>WhatsApp</strong>
+                <span>+56 9 3291 9601</span>
+              </div>
+            </a>
+            <a href="https://www.instagram.com/_edo_tattoo_" class="contacto-link" target="_blank">
+              <span class="contacto-link-icon">📸</span>
+              <div class="contacto-link-text">
+                <strong>Instagram</strong>
+                <span>@_edo_tattoo_</span>
+              </div>
+            </a>
+            <div class="contacto-link">
+              <span class="contacto-link-icon">📍</span>
+              <div class="contacto-link-text">
+                <strong>Ubicación</strong>
+                <span>Maule, Chile</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="contacto-form fade-up">
+          <h3>Cuéntame tu idea</h3>
+          <div class="form-group">
+            <label>Tu nombre</label>
+            <input type="text" placeholder="¿Cómo te llamas?" id="f-nombre">
+          </div>
+          <div class="form-group">
+            <label>Estilo de tatuaje</label>
+            <select id="f-estilo">
+              <option value="">Selecciona un estilo</option>
+              <option>Blackwork</option>
+              <option>Fine Line</option>
+              <option>Tribal</option>
+              <option>Anime / Pop</option>
+              <option>Dark / Gothic</option>
+              <option>Lettering</option>
+              <option>Otro</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Tu idea</label>
+            <textarea placeholder="Describe tu idea, tamaño aproximado y zona del cuerpo..." id="f-idea"></textarea>
+          </div>
+          <button class="btn-form" onclick="enviarWA()">Enviar por WhatsApp</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <a href="#inicio" class="footer-logo">
+      <img src="logo.jpeg" alt="Edo Tattoo">
+      <span>Edo Tattoo</span>
+    </a>
+    <div class="footer-links">
+      <a href="#sobre">Sobre mí</a>
+      <a href="#estilos">Estilos</a>
+      <a href="#galeria">Galería</a>
+      <a href="#promos">Promos</a>
+      <a href="#contacto">Contacto</a>
+    </div>
+    <p class="footer-credit">Diseño web por <a href="https://pcfra.github.io/fgf-digital/portafolio-fgf-premium.html" target="_blank">FGF Digital</a></p>
+  </footer>
+
+  <!-- WHATSAPP FLOTANTE -->
+  <a href="https://wa.me/56932919601?text=Hola%20Edo%2C%20quiero%20agendar%20un%20tatuaje" class="whatsapp-float" target="_blank" aria-label="WhatsApp">
+    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+    </svg>
+  </a>
+
+  <script>
+    // Header scroll
+    const header = document.getElementById('header');
+    window.addEventListener('scroll', () => {
+      header.classList.toggle('scrolled', window.scrollY > 50);
+    });
+
+    // Hamburger
+    const hamburger = document.getElementById('hamburger');
+    const mobileNav = document.getElementById('mobileNav');
+    hamburger.addEventListener('click', () => {
+      hamburger.classList.toggle('active');
+      mobileNav.classList.toggle('open');
+    });
+    document.querySelectorAll('.mobile-link').forEach(link => {
+      link.addEventListener('click', () => {
+        hamburger.classList.remove('active');
+        mobileNav.classList.remove('open');
+      });
+    });
+
+    // Fade up
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+    // Enviar WhatsApp
+    function enviarWA() {
+      const nombre = document.getElementById('f-nombre').value.trim();
+      const estilo = document.getElementById('f-estilo').value;
+      const idea = document.getElementById('f-idea').value.trim();
+      if (!nombre || !idea) { alert('Por favor completa tu nombre e idea.'); return; }
+      const msg = encodeURIComponent(
+        `Hola Edo! Soy ${nombre}.\nEstilo: ${estilo || 'Por definir'}\nMi idea: ${idea}`
+      );
+      window.open(`https://wa.me/56932919601?text=${msg}`, '_blank');
+    }
+  </script>
+</body>
+</html>
